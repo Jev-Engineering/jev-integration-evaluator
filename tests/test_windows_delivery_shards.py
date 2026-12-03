@@ -111,3 +111,21 @@ def test_connected_job_installs_the_registered_host_fixture_build_tools():
         'python scripts/prepare_template_wheelhouse.py '))
     assert install < wheelhouse
     assert set(required) <= set(shlex.split(lines[install]))
+
+
+def test_linux_wheelhouse_uses_the_registered_host_fixture_build_tools():
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        import tomli as tomllib
+
+    fixture = ROOT / 'tests/independent_hosts/registered_alpha/pyproject.toml'
+    required = tomllib.loads(fixture.read_text(encoding='utf-8'))['build-system']['requires']
+    step = next(step for step in _jobs()['tests']['steps']
+                if step.get('name') == 'Prepare explicit offline template wheelhouse')
+    lines = [line.strip() for line in step['run'].splitlines()]
+    install = next(i for i, line in enumerate(lines) if line.startswith('python -m pip install '))
+    wheelhouse = next(i for i, line in enumerate(lines) if line.startswith(
+        'python scripts/prepare_template_wheelhouse.py '))
+    assert install < wheelhouse
+    assert set(required) <= set(shlex.split(lines[install]))
