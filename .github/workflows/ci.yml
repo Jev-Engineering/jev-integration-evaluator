@@ -348,7 +348,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          python -m pip install -e ".[test]" wheel
+          # Use the registered Windows host fixture's declared build tool versions.
+          python -m pip install -e ".[test]" "setuptools==84.0.0" "wheel==0.48.0"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $wheelhouse = Join-Path $env:RUNNER_TEMP 'jev-windows-connected-wheelhouse'
           python scripts/prepare_template_wheelhouse.py --out $wheelhouse
