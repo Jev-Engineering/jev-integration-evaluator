@@ -1,0 +1,150 @@
+{
+ "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+ "evidence": {
+  "config_sha256": "2e037177d2e93c7b51a4f3230e5750a29284bde1dc2c6c7fcfaf88fb960e6ee7",
+  "inputs": {
+   "description": "Scan a codebase for decision points where JEV might help, offline and read-only, and test them with evidence.",
+   "icon_sha256": "d7cf61db546d314242ec113c02c51c90523a6a4f5ed86270d396fc58edd07f5a",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "aa582679b12697bb93c717f15484937bf9e109bec24e5a62638be44a980c54f3",
+   "owner": "Jev-Engineering",
+   "repo": "jev-integration-evaluator",
+   "topics": [
+    "agent-skill",
+    "agent-skills",
+    "code-analysis",
+    "evaluation",
+    "jev",
+    "python"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "22c5a20b9735f414b6a82afc011d69e0f61fa7f9f8ed3abf4004676bf215adf4"
+   },
+   "docs/images/banner.png": {
+    "sha256": "bf9a93adf931a2e14f609d67e0949c38ac64239800d9d4a283860b9295da3a59"
+   },
+   "docs/images/card.svg": {
+    "sha256": "925bdc6f81afea5f6016b3b065229ea3e0f6336db0f3832c976665f0cd31c65b"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "70e07d6adbbe77d81094b0b5d9313f80f178ed16f1cb36c1f112a5be0157d33e",
+ "inputs": {
+  "description": "Scan a codebase for decision points where JEV might help, offline and read-only, and test them with evidence.",
+  "icon_sha256": "d7cf61db546d314242ec113c02c51c90523a6a4f5ed86270d396fc58edd07f5a",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "aa582679b12697bb93c717f15484937bf9e109bec24e5a62638be44a980c54f3",
+  "owner": "Jev-Engineering",
+  "repo": "jev-integration-evaluator",
+  "topics": [
+   "agent-skill",
+   "agent-skills",
+   "code-analysis",
+   "evaluation",
+   "jev",
+   "python"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 120349,
+   "chips": [
+    {
+     "box": [
+      520,
+      237.9,
+      64.1,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Jev"
+    },
+    {
+     "box": [
+      596.1,
+      237.9,
+      146.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "manifest",
+     "text": "Python 3.10+"
+    },
+    {
+     "box": [
+      754.3,
+      237.9,
+      91.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "readme",
+     "text": "Offline"
+    },
+    {
+     "box": [
+      857.8,
+      237.9,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "70e07d6adbbe77d81094b0b5d9313f80f178ed16f1cb36c1f112a5be0157d33e",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1389964138,
+   "scale": 2,
+   "sha256": "bf9a93adf931a2e14f609d67e0949c38ac64239800d9d4a283860b9295da3a59"
+  },
+  "card.svg": {
+   "bytes": 27309,
+   "fingerprint": "70e07d6adbbe77d81094b0b5d9313f80f178ed16f1cb36c1f112a5be0157d33e",
+   "repository_id": 1389964138,
+   "sha256": "925bdc6f81afea5f6016b3b065229ea3e0f6336db0f3832c976665f0cd31c65b"
+  }
+ },
+ "provenance": {
+  "fingerprint": "70e07d6adbbe77d81094b0b5d9313f80f178ed16f1cb36c1f112a5be0157d33e",
+  "first_run_at": "2026-12-15T11:09:38Z",
+  "last_changed_at": "2026-12-15T11:10:38Z",
+  "last_run_at": "2026-12-15T11:10:38Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 2,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Jev-Engineering/jev-integration-evaluator",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}

@@ -1,13 +1,21 @@
-<p align="center"><img src="assets/banner.jpg" alt="Violet and cyan diagram of a magnifying lens scanning code files and routing a decision point into five options ending at a checkmark." width="100%"></p>
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="jev-integration-evaluator by Jev Engineering" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**Jev Engineering** · [All repositories](https://github.com/Jev-Engineering) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+<!-- showcase:nav:end -->
 
 <div align="center">
 
-# 🧭 JEV Integration Evaluator
+# JEV Integration Evaluator
 
 **Find where an AI decision point would actually help your codebase — and prove it before you trust it.**
 
 [![Version](https://img.shields.io/badge/version-1.3.0.dev12-blue)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-F386A1?logo=python&logoColor=white)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Default](https://img.shields.io/badge/default-offline%20%C2%B7%20read--only-orange)](#-safe-by-default)
 
@@ -25,20 +33,20 @@ This toolkit **scans a repository, finds those spots, scores them, and walks you
 
 > **LLMs generate. JEV classifies, selects, and evaluates. Deterministic code enforces. Instrumentation measures. Experiments decide whether JEV stays.**
 
-## 🛡️ Safe by default
+## Safe by default
 
 | | |
 |---|---|
-| 📖 **Read-only** | Scans parse source; they never import or execute your code |
-| 🔌 **Offline** | No API key, no network — until you explicitly authorize and budget it |
-| ⏸️ **Runtime off** | Generated adapters ship disabled, behind flags, with fallback |
-| ✍️ **Approved changes only** | Edits require your review and an exact plan-digest approval |
-| 🧪 **Evidence-gated** | Synthetic or demo results can never justify adoption |
+| **Read-only** | Scans parse source; they never import or execute your code |
+| **Offline** | No API key, no network — until you explicitly authorize and budget it |
+| **Runtime off** | Generated adapters ship disabled, behind flags, with fallback |
+| **Approved changes only** | Edits require your review and an exact plan-digest approval |
+| **Evidence-gated** | Synthetic or demo results can never justify adoption |
 
 > [!TIP]
 > "No useful JEV placement found" is a **successful result**, not an error. The tool is built to say no.
 
-## 🚀 Quick start
+## Quick start
 
 Needs Python 3.10+. Runtime dependencies are PyYAML, jsonschema, and packaging, plus tomli on Python 3.10.
 
@@ -171,19 +179,19 @@ python -m pytest -q && python scripts/validate_package.py
 > [!WARNING]
 > Every model response in `examples/` is **synthetic**. Demos prove the tools work; they never prove a live model helps.
 
-## 🗺️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A["🔍 Scan"] --> B["🧑‍⚖️ Review"] --> C["🎯 Select"] --> D["🛠️ Implement"] --> E["🧪 Experiment"] --> F{"⚖️ Decide"}
+    A["Scan"] --> B["Review"] --> C["Select"] --> D["Implement"] --> E["Experiment"] --> F{"Decide"}
     F -->|"keep"| G["Deploy<br/>(your call, not the tool's)"]
     F -->|"modify · disable ·<br/>needs more evidence"| A
-    B -.-> H["🚫 No useful placement<br/>(a valid answer)"]
+    B -.-> H["No useful placement<br/>(a valid answer)"]
 ```
 
 Each stage rechecks source identity and requires its own explicit authorization — no stage unlocks the next one automatically.
 
-## 📚 Learn more
+## Learn more
 
 | I want to… | Read |
 |---|---|
@@ -210,7 +218,7 @@ Each stage rechecks source identity and requires its own explicit authorization 
 
 Every command also documents itself: `python -m jev_integration_evaluator --help`.
 
-## 🔌 Going live
+## Going live
 
 Local scans and demos need no key. To deliberately send approved, minimized decision evidence to the real API (`/v1/systemone`, pinned to `jev-1.13.0`), set `TYPESAFE_API_KEY` and pass explicit network and budget flags:
 
@@ -245,7 +253,7 @@ orders the whole recipe C journey with exact commands, expected receipts and a
 support matrix in which provider operation, canary, active and measured benefit
 stay pending.
 
-## ⚠️ Honest limits
+## Honest limits
 
 - **No live-model benefit has been measured** for this build. All validation to date uses synthetic fixtures and mocked HTTP.
 - Static analysis can't see every dynamic call, callback, or generated file. A partial scan is not proof a repo has no opportunities.
@@ -256,12 +264,38 @@ stay pending.
 
 Full boundaries, trust assumptions, and validation records: [`references/`](references/) and [`validation/`](validation/).
 
-## 📜 License
+## License
 
 MIT for code and authored docs — see [`LICENSE`](LICENSE) and [`BRANDING.md`](BRANDING.md). No affiliation with TypeSafe is claimed.
 
 ---
 
 <div align="center">
-<sub>🧭 <b>jev-integration-evaluator</b> · CompleteTech LLC · Evidence over assertion, always.</sub>
+<sub><b>jev-integration-evaluator</b> · CompleteTech LLC · Evidence over assertion, always.</sub>
 </div>
+
+## License
+
+<!-- showcase:license -->
+<!-- showcase:license:sha256=1e1da3e1b8f3b1434745e8bb2b65c4b9646d9e9805dee9275d59268bfda85bc4 -->
+<!-- showcase:license:body:start -->
+Code and documentation are licensed under the MIT License; see `LICENSE`.
+<!-- showcase:license:body:end -->
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
