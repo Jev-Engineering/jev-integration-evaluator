@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 
@@ -94,3 +95,37 @@ def test_shard_minimum_is_the_exact_collected_count(index):
     summary = re.search(r'^(\d+)(?:/\d+)? tests? collected', listed.stdout, re.MULTILINE)
     assert summary is not None, listed.stdout[-2000:]
     assert type(shard['minimum']) is int and int(summary.group(1)) == shard['minimum']
+
+
+def test_connected_job_installs_the_registered_host_fixture_build_tools():
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        import tomli as tomllib
+
+    fixture = ROOT / 'tests/independent_hosts/registered_alpha_connected_windows/pyproject.toml'
+    required = tomllib.loads(fixture.read_text(encoding='utf-8'))['build-system']['requires']
+    lines = _runs(_jobs()['windows-connected-shadow']).splitlines()
+    install = next(i for i, line in enumerate(lines) if line.startswith('python -m pip install -e '))
+    wheelhouse = next(i for i, line in enumerate(lines) if line.startswith(
+        'python scripts/prepare_template_wheelhouse.py '))
+    assert install < wheelhouse
+    assert set(required) <= set(shlex.split(lines[install]))
+
+
+def test_linux_wheelhouse_uses_the_registered_host_fixture_build_tools():
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        import tomli as tomllib
+
+    fixture = ROOT / 'tests/independent_hosts/registered_alpha/pyproject.toml'
+    required = tomllib.loads(fixture.read_text(encoding='utf-8'))['build-system']['requires']
+    step = next(step for step in _jobs()['tests']['steps']
+                if step.get('name') == 'Prepare explicit offline template wheelhouse')
+    lines = [line.strip() for line in step['run'].splitlines()]
+    install = next(i for i, line in enumerate(lines) if line.startswith('python -m pip install '))
+    wheelhouse = next(i for i, line in enumerate(lines) if line.startswith(
+        'python scripts/prepare_template_wheelhouse.py '))
+    assert install < wheelhouse
+    assert set(required) <= set(shlex.split(lines[install]))
