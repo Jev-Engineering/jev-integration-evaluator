@@ -79,6 +79,9 @@ def test_cli_scan_and_validate_end_to_end(root,tmp_path):
     p=subprocess.run(cmd,env=env,cwd=root,capture_output=True,text=True,timeout=30)
     assert p.returncode==0,p.stderr
     for name in ('JEV_OPPORTUNITIES.md','JEV_ARCHITECTURE.md','JEV_INTEGRATION_PLAN.md','JEV_EXPERIMENT_PLAN.md','JEV_RISK_ANALYSIS.md','JEV_RESULTS.md','jev-opportunities.json','jev-opportunities.csv','jev-config.yaml'):assert (out/name).exists()
+    candidates = read_json(out/'jev-opportunities.json')['candidates']
+    assert len(candidates) >= 3
+    assert all(candidate['tier'] == 0 for candidate in candidates)
     assert read_json(out/'jev-placement-sets.json')['status']=='no_justified_integration_set'
     p=subprocess.run([sys.executable,'-m','jev_integration_evaluator','validate','--kind','inventory','--input',str(out/'jev-opportunities.json')],env=env,cwd=root,capture_output=True,text=True,timeout=30)
     assert p.returncode==0,p.stderr

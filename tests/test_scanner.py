@@ -1,5 +1,4 @@
-import copy,os
-from pathlib import Path
+import copy
 import pytest
 from jev_integration_evaluator.scanner import scan_repo
 from jev_integration_evaluator.scoring import apply_reviews,score_candidate
@@ -11,9 +10,12 @@ from jev_integration_evaluator.patterns import roles_for_calls
 @pytest.fixture
 def inventory(root,cfg): return scan_repo(root/'examples',cfg)
 
-@pytest.mark.parametrize('pattern',list('ABCDEFGHIJKLM'))
-def test_all_major_patterns_are_detected(inventory,pattern):
-    assert any(c['pattern']==pattern and c['evidence_status']=='structurally_supported' for c in inventory['candidates'])
+def test_all_major_patterns_are_detected(inventory):
+    supported = {
+        candidate['pattern'] for candidate in inventory['candidates']
+        if candidate['evidence_status'] == 'structurally_supported'
+    }
+    assert set('ABCDEFGHIJKLM') <= supported
 
 def test_unknown_estimates_are_not_measurements(inventory):
     for c in inventory['candidates']:
@@ -26,11 +28,6 @@ def test_unknown_estimates_are_not_measurements(inventory):
             api_questions(c['jev_questions'])
             assert 'Q1?' not in c['jev_questions'][1]['question']
         assert all(d['rationale'] and d['evidence_refs'] for d in c['score_breakdown'].values())
-
-def test_deterministic_service_has_no_recommendation(root,cfg):
-    scan=scan_repo(root/'examples/generic-service',cfg)
-    assert len(scan['candidates'])>=3
-    assert all(c['tier']==0 for c in scan['candidates'])
 
 @pytest.mark.parametrize('name',['print','summarize','paint','format','maximum_model'])
 def test_deterministic_calls_are_not_substring_matches(name):
