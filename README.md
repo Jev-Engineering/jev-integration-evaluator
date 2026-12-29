@@ -17,7 +17,7 @@
 [![Version](https://img.shields.io/badge/version-1.3.0.dev12-blue)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.10%2B-F386A1?logo=python&logoColor=white)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Default](https://img.shields.io/badge/default-offline%20%C2%B7%20read--only-orange)](#-safe-by-default)
+[![Default](https://img.shields.io/badge/default-offline%20%C2%B7%20read--only-orange)](#safe-by-default)
 
 *A CompleteTech LLC agent skill and Python CLI*
 
@@ -211,7 +211,7 @@ Each stage rechecks source identity and requires its own explicit authorization 
 | Inspect synthetic coding-agent completion and retention studies | [`examples/coding-agent/README.md`](examples/coding-agent/README.md) |
 | Read the frozen issue #44–#49 study outcomes | [`reports/`](reports/README.md) |
 | Operate multiple placements with budgets and canaries | [`references/operational-evidence-v1.2.md`](references/operational-evidence-v1.2.md) |
-| Connect to the live JEV API | [Live integration](#-going-live) below · [`references/security-and-privacy.md`](references/security-and-privacy.md) |
+| Connect to the live JEV API | [Live integration](#going-live) below · [`references/security-and-privacy.md`](references/security-and-privacy.md) |
 | Coordinate template delivery through reviewed PRs and merge | [`references/template-delivery-orchestration-prompt.md`](references/template-delivery-orchestration-prompt.md) |
 | Supervise an offline installed Python console and its owned session | [`references/template-delivery-session-v1.md`](references/template-delivery-session-v1.md) |
 | See what each release validated | [`CHANGELOG.md`](CHANGELOG.md) · [`validation/`](validation/) |
